@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raízes do Nordeste</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast">Item adicionado ao carrinho</div>
+
+  <header id="topbar" class="topbar hidden">
+    <a class="brand" href="#" data-route="home">
+      <strong>Raízes do Nordeste</strong>
+      <span>pedido rápido e retirada no balcão</span>
+    </a>
+    <nav>
+      <button data-route="home">Início</button>
+      <button data-route="menu">Cardápio</button>
+      <button data-route="cart">Carrinho</button>
+      <button class="orders-link hidden" data-route="orders">Pedidos</button>
+      <button data-route="profile">Conta</button>
+    </nav>
+    <button class="cart-pill" data-route="cart">Carrinho <b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="page auth active" id="login">
+      <div class="auth-card">
+        <div>
+          <p class="tag">Rede Raízes do Nordeste</p>
+          <h1>Entre para fazer seu pedido.</h1>
+          <p>Cardápio regional, pontos de fidelidade e retirada simples na unidade.</p>
+        </div>
+        <form id="loginForm" class="box form">
+          <label>E-mail <input type="email" id="loginEmail" placeholder="Digite seu e-mail" required></label>
+          <label>Senha <input type="password" id="loginPassword" placeholder="Digite sua senha" required></label>
+          <p class="msg" id="loginMsg">Primeiro crie sua conta para conseguir entrar.</p>
+          <button class="primary">Entrar</button>
+          <button class="ghost" type="button" data-route="register">Criar cadastro</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page auth" id="register">
+      <div class="auth-card">
+        <div>
+          <p class="tag">Cadastro</p>
+          <h1>Crie sua conta.</h1>
+          <p>Esses dados serão usados para identificar seus pedidos e pontos.</p>
+        </div>
+        <form id="registerForm" class="box form">
+          <label>Nome <input id="cadName" required></label>
+          <label>E-mail <input type="email" id="cadEmail" required></label>
+          <label>Contato <input id="cadPhone" required></label>
+          <label>Endereço <input id="cadAddress" required></label>
+          <label>Senha <input type="password" id="cadPass" required></label>
+          <label class="check"><input type="checkbox" required> Li e aceito os Termos de Uso e a Política de Privacidade.</label>
+          <button class="link" type="button" data-route="privacy">Ver termos e privacidade</button>
+          <p class="msg" id="registerMsg"></p>
+          <button class="primary">Cadastrar</button>
+          <button class="ghost" type="button" data-route="login">Já tenho conta</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="home">
+      <div class="hero">
+        <div>
+          <p class="tag"><span class="unitText">Unidade Centro</span> - aberto agora</p>
+          <h1>Comida nordestina sem fila.</h1>
+          <p>Escolha os produtos, acompanhe o pedido e retire no balcão quando ficar pronto.</p>
+          <div class="actions">
+            <button class="primary" data-route="menu">Fazer pedido</button>
+            <button class="ghost orders-link hidden" data-route="orders">Meus pedidos</button>
+          </div>
+        </div>
+        <article class="box destaque">
+          <span>favorito da casa</span>
+          <img src="assets/baiao-carne-sol-suco.webp" alt="Combo Sertão">
+          <h2>Combo Sertão</h2>
+          <p>Baião, carne de sol e suco regional.</p>
+          <strong>R$ 29,90</strong>
+        </article>
+      </div>
+
+      <div class="mini-cards">
+        <article><strong id="homePoints">0 pts</strong><span>fidelidade</span></article>
+        <article><strong>20 min</strong><span>tempo médio</span></article>
+        <article><strong>retirada</strong><span>no balcão</span></article>
+      </div>
+
+      <div class="box unidade">
+        <div>
+          <p class="tag">Escolha a unidade</p>
+          <h2 id="unitTitle">Unidade Centro</h2>
+          <p>O cardápio e o tempo de preparo podem mudar conforme a unidade.</p>
+        </div>
+        <select id="unitSelect">
+          <option>Unidade Centro</option>
+          <option>Unidade Shopping</option>
+          <option>Unidade Pampulha</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="page" id="menu">
+      <div class="head">
+        <div>
+          <p class="tag unitText">Unidade Centro</p>
+          <h1>Cardápio</h1>
+        </div>
+        <input id="search" type="search" placeholder="Buscar produto">
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+
+    <section class="page" id="cart">
+      <div class="head">
+        <div>
+          <p class="tag">Seu pedido</p>
+          <h1>Carrinho</h1>
+        </div>
+        <button class="ghost" data-route="menu">Adicionar mais</button>
+      </div>
+      <div class="grid">
+        <section class="box">
+          <h2>Itens</h2>
+          <div id="cartItems"></div>
+          <button class="ghost full" id="clearCart">Limpar carrinho</button>
+        </section>
+        <aside class="box">
+          <h2>Resumo</h2>
+          <label class="check"><input id="usePoints" type="checkbox"> <span id="pointsText">Usar pontos de fidelidade</span></label>
+          <p class="small" id="pointsInfo">Você ainda não possui pontos para desconto.</p>
+          <div class="summary">
+            <p><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></p>
+            <p><span>Desconto</span><strong id="discount">R$ 0,00</strong></p>
+            <p><span>Total</span><strong id="total">R$ 0,00</strong></p>
+          </div>
+          <label class="check"><input id="privacyConsent" type="checkbox"> Aceito o uso dos dados conforme a Política de Privacidade.</label>
+          <button class="link indent" type="button" data-route="privacy">Ver termos e privacidade</button>
+          <p class="msg" id="cartMsg"></p>
+          <button class="primary full" id="goPayment">Ir para pagamento</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="payment">
+      <div class="head">
+        <div>
+          <p class="tag">Finalização</p>
+          <h1>Pagamento</h1>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="box">
+          <h2>Forma de pagamento</h2>
+          <label class="pay active">Cartão <small>crédito ou débito</small><input name="pay" type="radio" checked></label>
+          <label class="pay">PIX <small>pagamento instantâneo</small><input name="pay" type="radio"></label>
+          <label class="pay">Dinheiro <small>na retirada</small><input name="pay" type="radio"></label>
+        </section>
+        <aside class="box">
+          <h2>Total</h2>
+          <div class="summary">
+            <p><span>Subtotal</span><strong id="paySubtotal">R$ 0,00</strong></p>
+            <p><span>Desconto</span><strong id="payDiscount">R$ 0,00</strong></p>
+            <p><span>Total</span><strong id="payTotal">R$ 0,00</strong></p>
+          </div>
+          <button class="primary full" id="confirmPayment">Confirmar pagamento</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page" id="orders">
+      <div class="box success">
+        <div class="checkmark">✓</div>
+        <h1>Pedido confirmado!</h1>
+        <p>Seu pagamento foi aprovado e o pedido já foi enviado para preparo.</p>
+        <div class="order-card">
+          <h2 id="orderNumber">Pedido #1042</h2>
+          <p><span>Tempo estimado</span><strong>20 - 28 min</strong></p>
+          <p><span>Unidade</span><strong id="orderUnit">Unidade Centro</strong></p>
+          <p><span>Pontos ganhos</span><strong id="orderPoints">0 pts</strong></p>
+          <div class="steps"><span>Recebido</span><span>Em preparo</span><span>Pronto</span></div>
+        </div>
+        <button class="primary" data-route="menu">Fazer novo pedido</button>
+      </div>
+    </section>
+
+    <section class="page" id="profile">
+      <div class="head center">
+        <div>
+          <p class="tag">Minha conta</p>
+          <h1>Perfil</h1>
+        </div>
+        <button class="ghost" id="logout">Sair</button>
+      </div>
+      <div class="box form perfil">
+        <label>Nome <input id="profileName"></label>
+        <label>E-mail <input id="profileEmail"></label>
+        <label>Senha <input id="profilePass" type="password" placeholder="********"></label>
+        <label>Contato <input id="profilePhone"></label>
+        <label>Endereço de entrega <input id="profileAddress"></label>
+        <div class="points-box">
+          <span>Saldo de pontos</span>
+          <strong id="profilePoints">0 pts</strong>
+          <small>A cada R$ 1,00 pago, você ganha 1 ponto. A cada 100 pontos, ganha R$ 5,00 de desconto.</small>
+        </div>
+        <button class="primary" id="saveProfile">Salvar</button>
+        <button class="ghost" id="clearData">Limpar dados salvos</button>
+        <button class="ghost" data-route="privacy">Termos e privacidade</button>
+      </div>
+    </section>
+
+    <section class="page" id="privacy">
+      <div class="box legal">
+        <p class="tag">LGPD</p>
+        <h1>Termos e Privacidade</h1>
+        <h2>1. Compromisso</h2>
+        <p>O Raízes do Nordeste usa apenas os dados necessários para cadastro, pedido, fidelidade e retirada na unidade escolhida.</p>
+        <h2>2. Dados usados</h2>
+        <p>Podemos usar nome, e-mail, telefone, endereço, senha, unidade preferida, itens comprados, histórico de pedidos e pontos.</p>
+        <p>O site não solicita documentos pessoais, dados bancários completos ou informações sensíveis.</p>
+        <h2>3. Armazenamento</h2>
+        <p>As informações ficam salvas no próprio navegador, usando localStorage. Se os dados do navegador forem apagados, a conta e os pedidos também podem ser perdidos.</p>
+        <h2>4. Compartilhamento</h2>
+        <p>Os dados não são vendidos nem compartilhados para propaganda. Eles servem apenas para o funcionamento do pedido e da fidelidade.</p>
+        <h2>5. Direitos do cliente</h2>
+        <p>O cliente pode corrigir ou excluir seus dados pelo botão “Limpar dados salvos”, na página Conta.</p>
+        <h2>6. Consentimento</h2>
+        <p>Ao criar conta e usar o site, o cliente concorda com estes termos.</p>
+        <button class="primary" id="privacyBack">Voltar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
